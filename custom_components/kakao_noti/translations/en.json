@@ -6,6 +6,10 @@
       },
       "auth": {
         "title": "Link Kakao account"
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Kakao account",
+        "description": "The Kakao authentication token has expired or been revoked. Submit to sign in again with the same Kakao account."
       }
     },
     "abort": {
@@ -17,7 +21,9 @@
       "oauth_failed": "OAuth flow failed.",
       "oauth_timeout": "OAuth flow timed out.",
       "oauth_unauthorized": "Unauthorized — check client ID / secret.",
-      "user_rejected_authorize": "User declined the authorization."
+      "reauth_successful": "Re-authentication was successful.",
+      "user_rejected_authorize": "User declined the authorization.",
+      "wrong_account": "Please re-authenticate with the same Kakao account that was originally configured."
     },
     "create_entry": {
       "default": "Successfully authenticated with Kakao. The notify.kakao_noti service is now available."
@@ -25,5 +31,22 @@
   },
   "application_credentials": {
     "description": "Authorize Home Assistant to send Kakao 'self memo' messages.\n\n1. Register an app at [Kakao Developers]({more_info_url}).\n2. In **Platform Keys → REST API Key** edit page: generate a Client Secret (Kakao Login) and toggle Activated → ON.\n3. On the same page register Redirect URI: `{redirect_url}`\n4. In **Product → Kakao Login** turn it ON and enable the **talk_message** consent item.\n5. Paste the REST API Key (client_id) and the Client Secret below."
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Kakao authentication failed; please re-authenticate the integration"
+    },
+    "cannot_connect": {
+      "message": "Failed to connect to Kakao servers"
+    },
+    "token_refresh_failed": {
+      "message": "Failed to refresh Kakao token (HTTP {status})"
+    },
+    "send_timeout": {
+      "message": "Timed out after {timeout}s while communicating with Kakao servers"
+    },
+    "send_failed": {
+      "message": "Failed to send KakaoTalk message (HTTP {status})"
+    }
   }
 }

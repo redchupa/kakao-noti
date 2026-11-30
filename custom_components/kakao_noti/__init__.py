@@ -3,15 +3,18 @@ from __future__ import annotations
 
 import logging
 
+import aiohttp
 import voluptuous as vol
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import config_entry_oauth2_flow
 from homeassistant.helpers.service import async_set_service_schema
 
 from .api import KakaoAPI, fetch_kakao_user_info
+from .config_flow import pick_unused_service_name
 from .const import (
     CONF_KAKAO_USER_ID,
     CONF_NICKNAME,
@@ -50,9 +53,28 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     session = config_entry_oauth2_flow.OAuth2Session(hass, entry, implementation)
     try:
         await session.async_ensure_token_valid()
-    except Exception as err:  # noqa: BLE001
-        _LOGGER.error("kakao_noti: 토큰 검증 실패 → 통합 재추가 필요: %s", err)
-        raise
+    except aiohttp.ClientResponseError as err:
+        if 400 <= err.status < 500:
+            raise ConfigEntryAuthFailed(
+                translation_domain=DOMAIN,
+                translation_key="auth_failed",
+            ) from err
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN,
+            translation_key="token_refresh_failed",
+            translation_placeholders={"status": str(err.status)},
+        ) from err
+    except TimeoutError as err:
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN,
+            translation_key="send_timeout",
+            translation_placeholders={"timeout": str(DEFAULT_TIMEOUT)},
+        ) from err
+    except aiohttp.ClientError as err:
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN,
+            translation_key="cannot_connect",
+        ) from err
 
     # Migrate v0.4 → v0.5+: backfill kakao_user_id, nickname, service_name
     if not entry.data.get(CONF_KAKAO_USER_ID):
@@ -68,9 +90,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 **entry.data,
                 CONF_KAKAO_USER_ID: user_id,
                 CONF_NICKNAME: nickname,
-                CONF_SERVICE_NAME: entry.data.get(
-                    CONF_SERVICE_NAME, DEFAULT_SERVICE_NAME
-                ),
+                CONF_SERVICE_NAME: entry.data.get(CONF_SERVICE_NAME)
+                or pick_unused_service_name(hass, exclude_entry_id=entry.entry_id),
             }
             hass.config_entries.async_update_entry(
                 entry, data=new_data, unique_id=user_id
@@ -87,7 +108,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             )
 
     api = KakaoAPI(hass, entry, session)
-    service_name = entry.data.get(CONF_SERVICE_NAME, DEFAULT_SERVICE_NAME)
+    service_name = entry.data.get(CONF_SERVICE_NAME) or DEFAULT_SERVICE_NAME
+
+    active_names = {
+        data["service_name"]
+        for entry_id, data in hass.data.get(DOMAIN, {}).items()
+        if entry_id != entry.entry_id
+    }
+    if service_name in active_names:
+        service_name = pick_unused_service_name(hass, exclude_entry_id=entry.entry_id)
+        hass.config_entries.async_update_entry(
+            entry,
+            data={**entry.data, CONF_SERVICE_NAME: service_name},
+        )
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = {
         "api": api,

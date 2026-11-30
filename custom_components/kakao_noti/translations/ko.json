@@ -6,6 +6,10 @@
       },
       "auth": {
         "title": "카카오 계정 연결"
+      },
+      "reauth_confirm": {
+        "title": "카카오 계정 재인증",
+        "description": "카카오 인증 토큰이 만료되었거나 철회되었습니다. 확인을 눌러 기존과 동일한 카카오 계정으로 다시 로그인해 주세요."
       }
     },
     "abort": {
@@ -17,7 +21,9 @@
       "oauth_failed": "OAuth 흐름 실패",
       "oauth_timeout": "OAuth 흐름 타임아웃",
       "oauth_unauthorized": "권한 없음 — client_id / client_secret 확인",
-      "user_rejected_authorize": "사용자가 동의를 거부함"
+      "reauth_successful": "카카오 계정 재인증이 완료되었습니다.",
+      "user_rejected_authorize": "사용자가 동의를 거부함",
+      "wrong_account": "기존에 등록한 것과 동일한 카카오 계정으로 다시 로그인해 주세요."
     },
     "create_entry": {
       "default": "카카오 인증 완료. notify.kakao_noti 서비스를 사용할 수 있습니다."
@@ -25,5 +31,22 @@
   },
   "application_credentials": {
     "description": "HA가 카카오 '나에게 보내기' 메시지를 보낼 수 있도록 인증합니다.\n\n1. [카카오 디벨로퍼스]({more_info_url})에서 앱 생성\n2. **플랫폼 키 → REST API 키** 편집 페이지에서 클라이언트 시크릿(카카오 로그인) 생성 + 활성화 ON\n3. 같은 페이지에 Redirect URI 등록: `{redirect_url}`\n4. **제품 설정 → 카카오 로그인** 활성화 + **talk_message** 동의항목 사용함\n5. 아래에 REST API 키(client_id)와 클라이언트 시크릿을 입력하세요."
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "카카오 인증에 실패했습니다. 통합 구성에서 계정을 재인증해 주세요"
+    },
+    "cannot_connect": {
+      "message": "카카오 서버에 연결할 수 없습니다"
+    },
+    "token_refresh_failed": {
+      "message": "카카오 토큰 갱신에 실패했습니다 (HTTP {status})"
+    },
+    "send_timeout": {
+      "message": "카카오 서버 응답 시간이 초과되었습니다 ({timeout}초)"
+    },
+    "send_failed": {
+      "message": "카카오톡 메시지 전송에 실패했습니다 (HTTP {status})"
+    }
   }
 }

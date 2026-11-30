@@ -627,8 +627,8 @@ action:
 
 ### Re-authenticate (when the token has expired)
 
-1. **Settings → Devices & Services** → on the Kakao Notify integration card, click ⋮ → **Delete**
-2. Redo from **Step 3-2 (Add integration)** → Kakao login + consent
+1. Go to **Settings → Devices & Services** and click **Reconfigure** on the **Attention required** prompt for Kakao Notify.
+2. Confirm the dialog and sign in again with the **same Kakao account** — the existing entry and automations are preserved without deleting the integration.
 
 > 💡 The Application Credentials still live — no need to register them again. If you do want to recreate them, delete them in **Settings → Devices & Services → "Application Credentials"** tab and re-add.
 
@@ -743,7 +743,7 @@ Per Kakao's official policy, **dev-stage apps (not converted to business)** can 
 | Symptom | Fix |
 |---|---|
 | Integration added OK but no message arrives | "Send message" wasn't checked during Kakao consent. Delete the integration and redo Step 3-2 |
-| Worked fine, then suddenly fails (401-ish) | 2 months idle → token expired. Delete the integration and redo Step 3-2 |
+| Worked fine, then suddenly fails (401-ish) | 2 months idle → token expired. Click **Reconfigure** on the integration in **Settings → Devices & Services** to re-authenticate |
 | Long message is truncated | Working as intended — past 1850 chars it auto-truncates and appends `\n… (truncated)` |
 
 ### Verbose logs
