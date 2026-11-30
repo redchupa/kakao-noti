@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/redchupa/kakao-noti/main/images/logo.png" alt="Kakao Notify Logo" width="640">
+  <img src="https://raw.githubusercontent.com/redchupa/kakao-noti/main/images/logo-v2.png" alt="Kakao Notify Logo" width="640">
 </p>
 
 <p align="center">
