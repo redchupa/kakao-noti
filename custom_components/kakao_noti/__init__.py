@@ -11,6 +11,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import config_entry_oauth2_flow
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.service import async_set_service_schema
 
 from .api import KakaoAPI, fetch_kakao_user_info
@@ -29,6 +30,8 @@ from .notify import truncate
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS = [Platform.NOTIFY]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 LEGACY_SERVICE_SCHEMA = vol.Schema(
     {
