@@ -47,6 +47,9 @@
     },
     "send_failed": {
       "message": "Failed to send KakaoTalk message (HTTP {status})"
+    },
+    "oauth2_implementation_unavailable": {
+      "message": "OAuth2 implementation (application credentials) is unavailable, will retry"
     }
   }
 }

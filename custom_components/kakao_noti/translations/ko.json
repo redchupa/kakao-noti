@@ -47,6 +47,9 @@
     },
     "send_failed": {
       "message": "카카오톡 메시지 전송에 실패했습니다 (HTTP {status})"
+    },
+    "oauth2_implementation_unavailable": {
+      "message": "OAuth2 구현(애플리케이션 자격 증명)을 사용할 수 없습니다. 잠시 후 다시 시도합니다"
     }
   }
 }
