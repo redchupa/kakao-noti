@@ -31,6 +31,13 @@ _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS = [Platform.NOTIFY]
 
+# HA 2025.12+ raises ImplementationUnavailableError when the application
+# credentials are missing or not loaded yet; older releases raise a plain
+# ValueError("Implementation not available").
+_ImplementationUnavailableError: type[Exception] = getattr(
+    config_entry_oauth2_flow, "ImplementationUnavailableError", ValueError
+)
+
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 LEGACY_SERVICE_SCHEMA = vol.Schema(
@@ -48,11 +55,20 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    implementation = (
-        await config_entry_oauth2_flow.async_get_config_entry_implementation(
-            hass, entry
+    try:
+        implementation = (
+            await config_entry_oauth2_flow.async_get_config_entry_implementation(
+                hass, entry
+            )
         )
-    )
+    except ConfigEntryAuthFailed:
+        # Newer HA: implementation is unknown and the account must be re-linked.
+        raise
+    except (_ImplementationUnavailableError, ValueError) as err:
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN,
+            translation_key="oauth2_implementation_unavailable",
+        ) from err
     session = config_entry_oauth2_flow.OAuth2Session(hass, entry, implementation)
     try:
         await session.async_ensure_token_valid()

@@ -21,6 +21,7 @@ from homeassistant.exceptions import (
     ConfigEntryNotReady,
     HomeAssistantError,
 )
+from homeassistant.helpers import config_entry_oauth2_flow
 
 from custom_components.kakao_noti import async_setup_entry, async_unload_entry
 from custom_components.kakao_noti.api import KakaoAPI, fetch_kakao_user_info
@@ -252,6 +253,36 @@ async def test_setup_token_validation_errors(
 
     assert err_info.value.translation_domain == DOMAIN
     assert err_info.value.translation_key == expected_key
+
+
+@pytest.mark.parametrize(
+    "exc",
+    [
+        getattr(
+            config_entry_oauth2_flow,
+            "ImplementationUnavailableError",
+            ValueError,
+        )("credentials unavailable"),
+        ValueError("Implementation not available"),
+    ],
+)
+async def test_setup_implementation_unavailable(exc: Exception) -> None:
+    """Missing application credentials raise ConfigEntryNotReady (retry), not a traceback."""
+    hass = _make_hass()
+    entry = _FakeEntry()
+    hass.config_entries.add(entry)
+
+    with (
+        patch(
+            "custom_components.kakao_noti.config_entry_oauth2_flow.async_get_config_entry_implementation",
+            AsyncMock(side_effect=exc),
+        ),
+        pytest.raises(ConfigEntryNotReady) as err_info,
+    ):
+        await async_setup_entry(hass, entry)
+
+    assert err_info.value.translation_domain == DOMAIN
+    assert err_info.value.translation_key == "oauth2_implementation_unavailable"
 
 
 # ---------------------------------------------------------------------------
