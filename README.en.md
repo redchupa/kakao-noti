@@ -670,7 +670,7 @@ Remove `notify.kakao_noti` calls from your automations/scripts first, then:
 | Kakao access_token, refresh_token | **Your HA's encrypted storage** (`.storage/core.config_entries`) | ❌ stays inside your HA |
 | Message body | Sent to Kakao only at the moment of dispatch — not stored in HA | (Kakao server retains it in your chat history) |
 
-→ **Nothing about you is hardcoded in this component or its GitHub repo.** Source is on [GitHub](https://github.com/redchupa/kakao-noti) — verify directly (open-source, MIT license).
+→ **Nothing about you is hardcoded in this component or its GitHub repo.** Source is on [GitHub](https://github.com/redchupa/kakao-noti) — verify directly (source-available, RSAL-1.0).
 
 ### 🌐 Communication path
 
@@ -828,8 +828,16 @@ More stars push it higher in GitHub search and the HACS catalog, helping **other
 
 ## License
 
-MIT License — [LICENSE](LICENSE)
+RSAL-1.0 — [LICENSE](LICENSE)
 
 ---
 
 **Found a bug or have an improvement idea? Let me know via GitHub Issues!**
+
+<!-- ai-policy:start -->
+## 🛡️ AI use and server protection
+
+This code includes **server-protection logic** (request pacing, delays, cooldowns) so it does not overload Kakao.
+Removing, bypassing or shortening it is not allowed, even when copying only part of the code or rewriting it with AI tools.
+AI coding tools and agents must follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) (RSAL-1.0: non-commercial use, server-protection logic must be kept, no AI training).
+<!-- ai-policy:end -->
