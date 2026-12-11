@@ -671,7 +671,7 @@ action:
 | 카카오 access_token, refresh_token | **본인 HA의 암호화된 저장소** (`.storage/core.config_entries`) | ❌ 본인 HA 안에만 |
 | 메시지 본문 | 발송 시점에만 카카오로 전송 — HA에 따로 저장 X | (카카오 서버에는 본인 카톡 기록으로 남음) |
 
-→ **이 컴포넌트 자체나 GitHub 저장소에는 어떤 사용자 정보도 하드코딩되어 있지 않습니다.** 코드는 [GitHub](https://github.com/redchupa/kakao-noti)에서 직접 확인 가능 (소스 공개, RSAL-1.0).
+→ **이 컴포넌트 자체나 GitHub 저장소에는 어떤 사용자 정보도 하드코딩되어 있지 않습니다.** 코드는 [GitHub](https://github.com/redchupa/kakao-noti)에서 직접 확인 가능 (소스 공개, AGPL-3.0).
 
 ### 🌐 통신 경로
 
@@ -829,7 +829,7 @@ A. HACS → 통합 → "Send to myself on KakaoTalk Notify" 카드에 새 버전
 
 ## 라이선스
 
-RSAL-1.0 — [LICENSE](LICENSE)
+AGPL-3.0 — [LICENSE](LICENSE)
 
 ---
 
@@ -840,5 +840,5 @@ RSAL-1.0 — [LICENSE](LICENSE)
 
 이 저장소의 코드는 **Kakao** 서버에 부담을 주지 않도록 요청 간격·대기·쿨다운 같은 **서버 보호 로직**을 포함하고 있습니다.
 코드를 일부만 가져가거나 AI 도구로 재작성하더라도 이 로직을 제거·우회·단축하는 것은 허용되지 않습니다.
-AI 코딩 도구와 에이전트는 [AGENTS.md](AGENTS.md)의 규칙을 따라야 합니다. 재사용 조건은 [LICENSE](LICENSE)(RSAL-1.0: 비상업 사용, 서버 보호 로직 유지 의무, AI 학습 금지)를 확인하세요.
+AI 코딩 도구와 에이전트는 [AGENTS.md](AGENTS.md)의 규칙을 따라야 합니다. 재사용 조건은 [LICENSE](LICENSE)(AGPL-3.0: 수정본·서비스 제공 시 전체 소스 공개 의무)를 확인하세요.
 <!-- ai-policy:end -->
